@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:week9front/create_user_screen.dart';
-import 'package:week9front/user_detail_screen.dart'; // เพิ่ม import นี้ด้วยครับ
+import 'package:week9front/user_detail_screen.dart'; 
+import 'package:week9front/update_user_screen.dart';
 import 'package:http/http.dart' as http;
 
 class UsersPage extends StatefulWidget {
@@ -84,25 +85,36 @@ class _UsersPageState extends State<UsersPage> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  // แก้ไขจุดนี้: แยก trailing ออกมาจาก onTap
-                  trailing: ElevatedButton(
-                    onPressed: () {
-                      _delUsers(user['id'], index);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: Colors.red,
-                    ),
-                    child: const Text('DEL'),
-                  ),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => UserDetailPage(id: user['id']),
+                  trailing:Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          _delUsers(user['id'], index);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: Colors.red,
+                        ),
+                        child: const Text('DEL'),
                       ),
-                    );
-                  },
+                      const SizedBox(width: 4),
+                      ElevatedButton(
+                        onPressed: () {
+                          // Your logic to handle user update, possibly navigating to a user update screen
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => UpdateUserScreen(id: user['id']))); // Assuming CreateUserScreen can handle updates
+                        },
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: Colors.blue,
+                        ),
+                        child: const Text('EDIT'),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
